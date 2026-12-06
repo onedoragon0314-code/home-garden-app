@@ -1,12 +1,13 @@
 import React from "react";
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
-import { rise } from "../components";
+import { rise, useVertical } from "../components";
 import { colors, font } from "../theme";
 
 const plants = ["🍅", "🌿", "🥬", "🌶️", "🍓"];
 
 export const Problem: React.FC = () => {
   const frame = useCurrentFrame();
+  const v = useVertical();
   return (
     <AbsoluteFill
       name="Problem"
@@ -18,12 +19,12 @@ export const Problem: React.FC = () => {
         gap: 56,
       }}
     >
-      <div style={{ display: "flex", gap: 70 }}>
+      <div style={{ display: "flex", gap: v ? 40 : 70 }}>
         {plants.map((p, i) => (
           <div
             key={p}
             style={{
-              fontSize: 120,
+              fontSize: v ? 130 : 120,
               opacity: interpolate(frame, [i * 4, i * 4 + 12], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
@@ -42,11 +43,11 @@ export const Problem: React.FC = () => {
           fontSize: 120,
           fontWeight: 900,
           color: colors.text,
-          display: "flex",
-          alignItems: "baseline",
+          textAlign: "center",
+          lineHeight: 1.35,
         }}
       >
-        今日、水やりは必要
+        今日、{v && <br />}水やりは必要
         <span
           style={{
             display: "inline-block",
@@ -63,9 +64,9 @@ export const Problem: React.FC = () => {
       </Interactive.Div>
       <Interactive.Div
         name="Sub"
-        style={{ ...rise(frame, 38), fontSize: 50, fontWeight: 500, color: colors.muted }}
+        style={{ ...rise(frame, 38), fontSize: v ? 52 : 50, fontWeight: 500, color: colors.muted, textAlign: "center", lineHeight: 1.6 }}
       >
-        土の乾き具合、天気、鉢の大きさ…毎日ちょっと迷いますよね。
+        土の乾き具合、天気、鉢の大きさ…{v && <br />}毎日ちょっと迷いますよね。
       </Interactive.Div>
     </AbsoluteFill>
   );

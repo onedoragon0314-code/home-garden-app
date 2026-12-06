@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Interactive, useCurrentFrame } from "remotion";
-import { Card, Eyebrow, rise } from "../components";
+import { Card, Eyebrow, rise, useVertical } from "../components";
 import { colors, font } from "../theme";
 
 const plants = [
@@ -13,19 +13,21 @@ const plants = [
 
 export const Register: React.FC = () => {
   const frame = useCurrentFrame();
+  const v = useVertical();
   return (
     <AbsoluteFill
       name="Register"
       style={{
         background: colors.bg,
         fontFamily: font,
-        flexDirection: "row",
+        flexDirection: v ? "column" : "row",
         alignItems: "center",
-        padding: "0 140px",
-        gap: 120,
+        justifyContent: "center",
+        padding: v ? "0 80px" : "0 140px",
+        gap: v ? 90 : 120,
       }}
     >
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 28 }}>
+      <div style={{ flex: v ? undefined : 1, alignSelf: v ? "stretch" : undefined, display: "flex", flexDirection: "column", gap: 28 }}>
         <Interactive.Div name="Eyebrow" style={rise(frame, 0)}>
           <Eyebrow>STEP 1</Eyebrow>
         </Interactive.Div>
@@ -46,7 +48,7 @@ export const Register: React.FC = () => {
           入れるだけ。
         </Interactive.Div>
       </div>
-      <Card style={{ width: 820, padding: "36px 48px", ...rise(frame, 4, 80) }}>
+      <Card style={{ width: v ? 920 : 820, padding: "36px 48px", ...rise(frame, 4, 80) }}>
         <div
           style={{
             fontSize: 40,

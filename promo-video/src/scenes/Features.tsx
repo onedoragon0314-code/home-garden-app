@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Interactive, useCurrentFrame } from "remotion";
-import { Card, rise } from "../components";
+import { Card, rise, useVertical } from "../components";
 import { colors, font } from "../theme";
 
 const features = [
@@ -11,6 +11,7 @@ const features = [
 
 export const Features: React.FC = () => {
   const frame = useCurrentFrame();
+  const v = useVertical();
   return (
     <AbsoluteFill
       name="Features"
@@ -24,20 +25,20 @@ export const Features: React.FC = () => {
     >
       <Interactive.Div
         name="Headline"
-        style={{ ...rise(frame, 0), fontSize: 92, fontWeight: 900, color: colors.greenDark }}
+        style={{ ...rise(frame, 0), fontSize: v ? 84 : 92, fontWeight: 900, color: colors.greenDark, textAlign: "center", lineHeight: 1.4 }}
       >
-        アカウント登録なし。開けばすぐ使える。
+        アカウント登録なし。{v && <br />}開けばすぐ使える。
       </Interactive.Div>
-      <div style={{ display: "flex", gap: 48 }}>
+      <div style={{ display: "flex", flexDirection: v ? "column" : "row", gap: v ? 36 : 48 }}>
         {features.map((f, i) => (
           <Card
             key={f.title}
             style={{
               ...rise(frame, 12 + i * 8, 60),
-              width: 500,
+              width: v ? 820 : 500,
               textAlign: "center",
               whiteSpace: "nowrap",
-              padding: "56px 40px",
+              padding: v ? "40px 40px" : "56px 40px",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",

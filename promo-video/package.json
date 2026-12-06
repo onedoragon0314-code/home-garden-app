@@ -28,7 +28,8 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "render": "remotion render PromoVideo out/plant-care-card-intro.mp4"
+    "render": "remotion render PromoVideo out/plant-care-card-intro.mp4",
+    "render:vertical": "remotion render PromoVideoVertical out/plant-care-card-intro-vertical.mp4"
   },
   "allowScripts": {
     "esbuild": false

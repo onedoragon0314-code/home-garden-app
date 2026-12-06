@@ -1,10 +1,11 @@
 import React from "react";
 import { AbsoluteFill, Interactive, useCurrentFrame } from "remotion";
-import { SproutIcon, rise } from "../components";
+import { SproutIcon, rise, useVertical } from "../components";
 import { colors, font } from "../theme";
 
 export const Ending: React.FC = () => {
   const frame = useCurrentFrame();
+  const v = useVertical();
   return (
     <AbsoluteFill
       name="Ending"
@@ -16,7 +17,7 @@ export const Ending: React.FC = () => {
         gap: 34,
       }}
     >
-      <SproutIcon size={240} />
+      <SproutIcon size={v ? 320 : 240} />
       <Interactive.Div
         name="Catch"
         style={{ ...rise(frame, 30), fontSize: 64, fontWeight: 700, color: colors.greenSoft }}
@@ -25,7 +26,7 @@ export const Ending: React.FC = () => {
       </Interactive.Div>
       <Interactive.Div
         name="Title"
-        style={{ ...rise(frame, 38), fontSize: 130, fontWeight: 900, color: colors.white, letterSpacing: 8 }}
+        style={{ ...rise(frame, 38), fontSize: v ? 116 : 130, fontWeight: 900, color: colors.white, letterSpacing: 8 }}
       >
         家庭菜園ノート
       </Interactive.Div>

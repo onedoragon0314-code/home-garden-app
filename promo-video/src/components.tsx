@@ -1,5 +1,11 @@
 import React from "react";
-import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+
+// 縦動画（1080×1920）かどうか
+export const useVertical = () => {
+  const { width, height } = useVideoConfig();
+  return height > width;
+};
 import { colors } from "./theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;

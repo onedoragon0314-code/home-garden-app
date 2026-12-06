@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
-import { Card, Eyebrow, rise } from "../components";
+import { Card, Eyebrow, rise, useVertical } from "../components";
 import { colors, font } from "../theme";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -32,6 +32,7 @@ const Field: React.FC<{ label: string; value: string; highlight?: boolean }> = (
 
 export const Watering: React.FC = () => {
   const frame = useCurrentFrame();
+  const v = useVertical();
   const dry = frame >= CLICK;
   const pop = interpolate(frame, [CLICK, CLICK + 14], [0.85, 1], {
     ...clamp,
@@ -44,13 +45,14 @@ export const Watering: React.FC = () => {
       style={{
         background: colors.bg,
         fontFamily: font,
-        flexDirection: "row",
+        flexDirection: v ? "column" : "row",
         alignItems: "center",
-        padding: "0 140px",
-        gap: 110,
+        justifyContent: "center",
+        padding: v ? "0 80px" : "0 140px",
+        gap: v ? 90 : 110,
       }}
     >
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 28 }}>
+      <div style={{ flex: v ? undefined : 1, alignSelf: v ? "stretch" : undefined, display: "flex", flexDirection: "column", gap: 28 }}>
         <Interactive.Div name="Eyebrow" style={rise(frame, 0)}>
           <Eyebrow>STEP 2</Eyebrow>
         </Interactive.Div>
@@ -72,7 +74,7 @@ export const Watering: React.FC = () => {
         </Interactive.Div>
       </div>
 
-      <div style={{ width: 860, display: "flex", flexDirection: "column", gap: 32 }}>
+      <div style={{ width: v ? 920 : 860, display: "flex", flexDirection: "column", gap: 32 }}>
         <Card style={{ padding: "34px 44px", ...rise(frame, 4, 80) }}>
           <div style={{ fontSize: 36, fontWeight: 700, color: colors.text, marginBottom: 22 }}>
             今日の天気

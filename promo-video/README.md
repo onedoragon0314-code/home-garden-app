@@ -1,7 +1,9 @@
 # 家庭菜園ノート 紹介動画
 
-[Remotion](https://www.remotion.dev/) で作った約27秒（1920×1080 / 30fps）の紹介動画です。
-完成版: `plant-care-card-intro.mp4`
+[Remotion](https://www.remotion.dev/) で作った約27秒（30fps）の紹介動画です。
+完成版:
+- 横動画（1920×1080）: `plant-care-card-intro.mp4`
+- 縦動画（1080×1920、ショート/リール向け）: `plant-care-card-intro-vertical.mp4`
 
 | シーン | 内容 |
 | --- | --- |
@@ -15,7 +17,8 @@
 ```bash
 npm i
 npm run dev      # Remotion Studio でプレビュー
-npm run render   # out/ に MP4 を書き出し
+npm run render            # 横動画を out/ に書き出し
+npm run render:vertical   # 縦動画を out/ に書き出し
 ```
 
 フォント: Zen Maru Gothic（SIL Open Font License、`public/fonts/OFL.txt`）
