@@ -74,6 +74,16 @@ export const SproutIcon: React.FC<{ size: number; delay?: number }> = ({
   );
 };
 
+// ビート頭で「ドン」と出るテロップ用：拡大状態から一気に収まる
+export const pop = (frame: number, at: number, from = 1.18) => ({
+  // ビート頭のフレームで即表示（フェードしない）
+  opacity: frame >= at ? 1 : 0,
+  scale: interpolate(frame, [at, at + 9], [from, 1], {
+    ...clamp,
+    easing: Easing.bezier(0.2, 1.6, 0.4, 1),
+  }),
+});
+
 // フェード＋スライドイン用のスタイル
 export const rise = (frame: number, start: number, distance = 40) => ({
   opacity: interpolate(frame, [start, start + 14], [0, 1], clamp),
