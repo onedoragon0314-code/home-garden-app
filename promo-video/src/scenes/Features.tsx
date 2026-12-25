@@ -1,8 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Interactive, useCurrentFrame } from "remotion";
-import { Card, pop, useVertical } from "../components";
+import { Card, rise, useVertical } from "../components";
 import { colors, font } from "../theme";
-import { useBeat } from "../sync";
 
 const features = [
   { icon: "💾", title: "この端末に保存", body: "記録は自動で保存" },
@@ -13,7 +12,6 @@ const features = [
 export const Features: React.FC = () => {
   const frame = useCurrentFrame();
   const v = useVertical();
-  const b = useBeat();
   return (
     <AbsoluteFill
       name="Features"
@@ -27,7 +25,7 @@ export const Features: React.FC = () => {
     >
       <Interactive.Div
         name="Headline"
-        style={{ ...pop(frame, b(0), 1.08), fontSize: 84, fontWeight: 900, color: colors.greenDark, textAlign: "center", lineHeight: 1.4 }}
+        style={{ ...rise(frame, 0), fontSize: v ? 84 : 92, fontWeight: 900, color: colors.greenDark, textAlign: "center", lineHeight: 1.4 }}
       >
         アカウント登録なし。{v && <br />}開けばすぐ使える。
       </Interactive.Div>
@@ -36,7 +34,7 @@ export const Features: React.FC = () => {
           <Card
             key={f.title}
             style={{
-              ...pop(frame, b(1 + i), 1.2),
+              ...rise(frame, 12 + i * 8, 60),
               width: v ? 820 : 500,
               textAlign: "center",
               whiteSpace: "nowrap",

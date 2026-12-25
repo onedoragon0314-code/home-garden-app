@@ -1,8 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Interactive, useCurrentFrame } from "remotion";
-import { Card, Eyebrow, pop, rise, useVertical } from "../components";
+import { Card, Eyebrow, rise, useVertical } from "../components";
 import { colors, font } from "../theme";
-import { useBeat } from "../sync";
 
 const plants = [
   { icon: "🍅", name: "トマト", pot: 10 },
@@ -15,9 +14,6 @@ const plants = [
 export const Register: React.FC = () => {
   const frame = useCurrentFrame();
   const v = useVertical();
-  const b = useBeat();
-  // 1拍ごとに1行ずつ追加
-  const shown = plants.filter((_, i) => frame >= b(2 + i)).length;
   return (
     <AbsoluteFill
       name="Register"
@@ -32,12 +28,12 @@ export const Register: React.FC = () => {
       }}
     >
       <div style={{ flex: v ? undefined : 1, alignSelf: v ? "stretch" : undefined, display: "flex", flexDirection: "column", gap: 28 }}>
-        <Interactive.Div name="Eyebrow" style={rise(frame, b(0))}>
+        <Interactive.Div name="Eyebrow" style={rise(frame, 0)}>
           <Eyebrow>STEP 1</Eyebrow>
         </Interactive.Div>
         <Interactive.Div
           name="Headline"
-          style={{ ...pop(frame, b(0)), transformOrigin: "left center", fontSize: 96, fontWeight: 900, color: colors.greenDark, lineHeight: 1.25 }}
+          style={{ ...rise(frame, 6), fontSize: 96, fontWeight: 900, color: colors.greenDark, lineHeight: 1.25 }}
         >
           育てている
           <br />
@@ -45,14 +41,14 @@ export const Register: React.FC = () => {
         </Interactive.Div>
         <Interactive.Div
           name="Body"
-          style={{ ...rise(frame, b(1)), fontSize: 46, fontWeight: 500, color: colors.muted, lineHeight: 1.6 }}
+          style={{ ...rise(frame, 14), fontSize: 46, fontWeight: 500, color: colors.muted, lineHeight: 1.6 }}
         >
           名前・アイコン・鉢の大きさを
           <br />
           入れるだけ。
         </Interactive.Div>
       </div>
-      <Card style={{ width: v ? 920 : 820, padding: "36px 48px", ...rise(frame, b(1), 80) }}>
+      <Card style={{ width: v ? 920 : 820, padding: "36px 48px", ...rise(frame, 4, 80) }}>
         <div
           style={{
             fontSize: 40,
@@ -77,14 +73,14 @@ export const Register: React.FC = () => {
               placeItems: "center",
             }}
           >
-            {shown}
+            {Math.min(plants.length, Math.max(0, Math.floor((frame - 16) / 8) + 1))}
           </span>
         </div>
         {plants.map((p, i) => (
           <div
             key={p.name}
             style={{
-              ...pop(frame, b(2 + i), 1.12),
+              ...rise(frame, 16 + i * 8, 30),
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",

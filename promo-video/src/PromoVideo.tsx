@@ -1,78 +1,52 @@
 import React from "react";
-import { Audio } from "@remotion/media";
-import { AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { linearTiming, TransitionSeries } from "@remotion/transitions";
+import { fade } from "@remotion/transitions/fade";
+import { slide } from "@remotion/transitions/slide";
 import { Opening } from "./scenes/Opening";
 import { Problem } from "./scenes/Problem";
 import { Register } from "./scenes/Register";
 import { Watering } from "./scenes/Watering";
 import { Features } from "./scenes/Features";
 import { Ending } from "./scenes/Ending";
-import { BGM_FILE, beatZoom, CUT_FRAMES, SceneId, SceneStart, SCENES, sceneById, TOTAL_FRAMES } from "./sync";
 
-export const SCENE_COMPONENTS: Record<SceneId, React.FC> = {
-  Opening,
-  Problem,
-  Register,
-  Watering,
-  Features,
-  Ending,
+export const SCENES = {
+  opening: 120,
+  problem: 120,
+  register: 150,
+  watering: 210,
+  features: 130,
+  ending: 150,
 };
+const T = 15;
+export const TOTAL =
+  Object.values(SCENES).reduce((a, b) => a + b, 0) - T * (Object.keys(SCENES).length - 1);
 
-// ビートごとのズーム（カット頭が最も強く、小節頭・各拍の順に弱くなる）
-const BeatZoom: React.FC<{ children: React.ReactNode; offset?: number }> = ({ children, offset = 0 }) => {
-  const frame = useCurrentFrame() + offset;
-  return <AbsoluteFill style={{ scale: 1 + beatZoom(frame) }}>{children}</AbsoluteFill>;
-};
-
-// カット頭の白フラッシュ
-const CutFlash: React.FC<{ offset?: number }> = ({ offset = 0 }) => {
-  const frame = useCurrentFrame() + offset;
-  const last = [...CUT_FRAMES].reverse().find((f) => f <= frame);
-  const opacity = last === undefined ? 0 : interpolate(frame - last, [0, 5], [0.35, 0], { extrapolateRight: "clamp" });
-  return <AbsoluteFill style={{ background: "#fff", opacity, pointerEvents: "none" }} />;
-};
-
-const fade = (f: number) =>
-  interpolate(f, [0, 6, TOTAL_FRAMES - 45, TOTAL_FRAMES - 1], [0, 1, 1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+const timing = linearTiming({ durationInFrames: T });
 
 export const PromoVideo: React.FC = () => (
-  <AbsoluteFill style={{ background: "#f4f7f2" }}>
-    <BeatZoom>
-      {SCENES.map((s) => {
-        const Scene = SCENE_COMPONENTS[s.id];
-        return (
-          <Sequence key={s.id} name={s.id} from={s.from} durationInFrames={s.durationInFrames}>
-            <SceneStart.Provider value={s.from}>
-              <Scene />
-            </SceneStart.Provider>
-          </Sequence>
-        );
-      })}
-    </BeatZoom>
-    <CutFlash />
-    <Audio src={staticFile(BGM_FILE)} volume={fade} />
-  </AbsoluteFill>
+  <TransitionSeries>
+    <TransitionSeries.Sequence name="Opening" durationInFrames={120}>
+      <Opening />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Transition presentation={fade()} timing={timing} />
+    <TransitionSeries.Sequence name="Problem" durationInFrames={120}>
+      <Problem />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Transition presentation={slide({ direction: "from-right" })} timing={timing} />
+    <TransitionSeries.Sequence name="Register" durationInFrames={150}>
+      <Register />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Transition presentation={slide({ direction: "from-right" })} timing={timing} />
+    <TransitionSeries.Sequence name="Watering" durationInFrames={210}>
+      <Watering />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Transition presentation={fade()} timing={timing} />
+    <TransitionSeries.Sequence name="Features" durationInFrames={130}>
+      <Features />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Transition presentation={fade()} timing={timing} />
+    <TransitionSeries.Sequence name="Ending" durationInFrames={150}>
+      <Ending />
+    </TransitionSeries.Sequence>
+  </TransitionSeries>
 );
-
-// シーン単体のプレビュー（BGMもその位置から再生）
-export const sceneStandalone = (id: SceneId): React.FC => {
-  const C: React.FC = () => {
-    const s = sceneById(id);
-    const Scene = SCENE_COMPONENTS[id];
-    return (
-      <AbsoluteFill style={{ background: "#f4f7f2" }}>
-        <BeatZoom offset={s.from}>
-          <SceneStart.Provider value={s.from}>
-            <Scene />
-          </SceneStart.Provider>
-        </BeatZoom>
-        <Audio src={staticFile(BGM_FILE)} trimBefore={s.from} />
-      </AbsoluteFill>
-    );
-  };
-  C.displayName = `${id}Standalone`;
-  return C;
-};
