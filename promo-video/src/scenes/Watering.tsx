@@ -1,10 +1,10 @@
 import React from "react";
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
-import { Card, Eyebrow, pop as popIn, rise, useVertical } from "../components";
+import { Card, Eyebrow, rise, useVertical } from "../components";
 import { colors, font } from "../theme";
-import { useBeat } from "../sync";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const CLICK = 75; // 土の状態を「乾いている」に切り替えるフレーム
 
 const Field: React.FC<{ label: string; value: string; highlight?: boolean }> = ({
   label,
@@ -33,8 +33,6 @@ const Field: React.FC<{ label: string; value: string; highlight?: boolean }> = (
 export const Watering: React.FC = () => {
   const frame = useCurrentFrame();
   const v = useVertical();
-  const b = useBeat();
-  const CLICK = b(8); // 3小節目の頭（クラッシュ）で土の状態を「乾いている」に切り替える
   const dry = frame >= CLICK;
   const pop = interpolate(frame, [CLICK, CLICK + 14], [0.85, 1], {
     ...clamp,
@@ -55,12 +53,12 @@ export const Watering: React.FC = () => {
       }}
     >
       <div style={{ flex: v ? undefined : 1, alignSelf: v ? "stretch" : undefined, display: "flex", flexDirection: "column", gap: 28 }}>
-        <Interactive.Div name="Eyebrow" style={rise(frame, b(0))}>
+        <Interactive.Div name="Eyebrow" style={rise(frame, 0)}>
           <Eyebrow>STEP 2</Eyebrow>
         </Interactive.Div>
         <Interactive.Div
           name="Headline"
-          style={{ ...popIn(frame, b(0)), transformOrigin: "left center", fontSize: 96, fontWeight: 900, color: colors.greenDark, lineHeight: 1.25 }}
+          style={{ ...rise(frame, 6), fontSize: 96, fontWeight: 900, color: colors.greenDark, lineHeight: 1.25 }}
         >
           土と天気を
           <br />
@@ -68,7 +66,7 @@ export const Watering: React.FC = () => {
         </Interactive.Div>
         <Interactive.Div
           name="Body"
-          style={{ ...rise(frame, b(1)), fontSize: 46, fontWeight: 500, color: colors.muted, lineHeight: 1.6 }}
+          style={{ ...rise(frame, 14), fontSize: 46, fontWeight: 500, color: colors.muted, lineHeight: 1.6 }}
         >
           鉢の大きさから、
           <br />
@@ -77,7 +75,7 @@ export const Watering: React.FC = () => {
       </div>
 
       <div style={{ width: v ? 920 : 860, display: "flex", flexDirection: "column", gap: 32 }}>
-        <Card style={{ padding: "34px 44px", ...rise(frame, b(1), 80) }}>
+        <Card style={{ padding: "34px 44px", ...rise(frame, 4, 80) }}>
           <div style={{ fontSize: 36, fontWeight: 700, color: colors.text, marginBottom: 22 }}>
             今日の天気
           </div>
@@ -113,12 +111,12 @@ export const Watering: React.FC = () => {
                   fontSize: 64,
                   translate: interpolate(
                     frame,
-                    [b(4), CLICK - 6, b(10), b(11.5)],
+                    [30, CLICK - 8, CLICK + 30, CLICK + 50],
                     ["520px 260px", "220px 70px", "220px 70px", "620px 300px"],
                     { ...clamp, easing: Easing.bezier(0.45, 0, 0.2, 1) },
                   ),
                   scale: interpolate(frame, [CLICK - 4, CLICK, CLICK + 4], [1, 0.8, 1], clamp),
-                  opacity: interpolate(frame, [b(4), b(4.5), b(11), b(11.5)], [0, 1, 1, 0], clamp),
+                  opacity: interpolate(frame, [30, 40, CLICK + 40, CLICK + 50], [0, 1, 1, 0], clamp),
                   filter: "drop-shadow(0 4px 6px #0003)",
                 }}
               >
@@ -130,7 +128,7 @@ export const Watering: React.FC = () => {
 
         <Card
           style={{
-            ...rise(frame, b(2), 60),
+            ...rise(frame, 20, 60),
             padding: "30px 40px",
             borderLeft: `14px solid ${dry ? colors.orange : colors.leaf}`,
             scale: dry ? pop : 1,

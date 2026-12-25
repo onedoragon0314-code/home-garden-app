@@ -1,15 +1,13 @@
 import React from "react";
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
-import { pop, rise, useVertical } from "../components";
+import { rise, useVertical } from "../components";
 import { colors, font } from "../theme";
-import { useBeat } from "../sync";
 
 const plants = ["🍅", "🌿", "🥬", "🌶️", "🍓"];
 
 export const Problem: React.FC = () => {
   const frame = useCurrentFrame();
   const v = useVertical();
-  const b = useBeat();
   return (
     <AbsoluteFill
       name="Problem"
@@ -27,7 +25,10 @@ export const Problem: React.FC = () => {
             key={p}
             style={{
               fontSize: v ? 130 : 120,
-              ...pop(frame, b(i * 0.5), 1.6),
+              opacity: interpolate(frame, [i * 4, i * 4 + 12], [0, 1], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              }),
               translate: `0px ${Math.sin((frame + i * 9) / 9) * 14}px`,
             }}
           >
@@ -38,7 +39,7 @@ export const Problem: React.FC = () => {
       <Interactive.Div
         name="Question"
         style={{
-          ...pop(frame, b(2)),
+          ...rise(frame, 20),
           fontSize: 120,
           fontWeight: 900,
           color: colors.text,
@@ -51,7 +52,7 @@ export const Problem: React.FC = () => {
           style={{
             display: "inline-block",
             color: colors.orange,
-            rotate: interpolate(frame, [b(4), b(4.5), b(5), b(5.5)], ["0deg", "-14deg", "10deg", "0deg"], {
+            rotate: interpolate(frame, [40, 48, 56, 64], ["0deg", "-14deg", "10deg", "0deg"], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
               easing: Easing.inOut(Easing.quad),
@@ -63,7 +64,7 @@ export const Problem: React.FC = () => {
       </Interactive.Div>
       <Interactive.Div
         name="Sub"
-        style={{ ...rise(frame, b(4)), fontSize: v ? 52 : 50, fontWeight: 500, color: colors.muted, textAlign: "center", lineHeight: 1.6 }}
+        style={{ ...rise(frame, 38), fontSize: v ? 52 : 50, fontWeight: 500, color: colors.muted, textAlign: "center", lineHeight: 1.6 }}
       >
         土の乾き具合、天気、鉢の大きさ…{v && <br />}毎日ちょっと迷いますよね。
       </Interactive.Div>
